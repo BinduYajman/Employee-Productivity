@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Productivity Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <main class="container">
+        <header class="editorial-header">
+            <span class="eyebrow">Internal Performance Analytics</span>
+            <h1>Productivity <br><em>Forecaster</em></h1>
+            <p class="description">Analyze operational variables to predict team success using your trained Decision Tree model.</p>
+        </header>
+
+        <section class="glass-card">
+            <form id="productivityForm" class="form-grid">
+                <!-- Operational Context -->
+                <div class="input-group">
+                    <label for="quarter">Quarter</label>
+                    <select id="quarter" required>
+                        <option value="q_1">Quarter 1</option>
+                        <option value="q_2">Quarter 2</option>
+                        <option value="q_3">Quarter 3</option>
+                        <option value="q_4">Quarter 4</option>
+                        <option value="q_5">Quarter 5</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="department">Department</label>
+                    <select id="department" required>
+                        <option value="sewing">Sewing</option>
+                        <option value="finishing">Finishing</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="day">Day of Week</label>
+                    <select id="day" required>
+                        <option value="Monday">Monday</option>
+                        <option value="Tuesday">Tuesday</option>
+                        <option value="Wednesday">Wednesday</option>
+                        <option value="Thursday">Thursday</option>
+                        <option value="Saturday">Saturday</option>
+                        <option value="Sunday">Sunday</option>
+                    </select>
+                </div>
+
+                <!-- Team Metrics -->
+                <div class="input-group">
+                    <label for="team">Team Assignment</label>
+                    <select id="team" required>
+                        <option value="team_1">Team 1</option>
+                        <option value="team_2">Team 2</option>
+                        <option value="team_3">Team 3</option>
+                        <option value="team_4">Team 4</option>
+                        <option value="team_5">Team 5</option>
+                        <option value="team_6">Team 6</option>
+                        <option value="team_7">Team 7</option>
+                        <option value="team_8">Team 8</option>
+                        <option value="team_9">Team 9</option>
+                        <option value="team_10">Team 10</option>
+                        <option value="team_11">Team 11</option>
+                        <option value="team_12">Team 12</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="targeted_productivity">Target (0.0 - 1.0)</label>
+                    <input type="number" id="targeted_productivity" step="0.01" min="0" max="1" value="0.80" required>
+                </div>
+                <div class="input-group">
+                    <label for="smv">SMV (Standard Minutes)</label>
+                    <input type="number" id="smv" step="0.1" value="26.1" required>
+                </div>
+
+                <!-- Production Data -->
+                <div class="input-group">
+                    <label for="over_time">Overtime (Minutes)</label>
+                    <input type="number" id="over_time" value="7080" required>
+                </div>
+                <div class="input-group">
+                    <label for="incentive">Financial Incentive</label>
+                    <input type="number" id="incentive" value="98" required>
+                </div>
+                <div class="input-group">
+                    <label for="no_of_workers">Workforce Count</label>
+                    <input type="number" id="no_of_workers" value="59" required>
+                </div>
+
+                <div class="form-footer">
+                    <button type="submit" id="analyzeBtn" class="primary-btn">Calculate Probability</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="resultArea" class="result-container hidden">
+            <div class="result-card">
+                <div id="resultIcon" class="status-icon"></div>
+                <h2 id="resultTitle">Analysis Complete</h2>
+                <p id="resultDescription"></p>
+                
+                <div class="stats-grid" id="statsGrid">
+                    <div class="stat-pill">
+                        <span class="stat-label">Incentive Impact</span>
+                        <span class="stat-value" id="statIncentive">0%</span>
+                    </div>
+                    <div class="stat-pill">
+                        <span class="stat-label">Workload Intensity</span>
+                        <span class="stat-value" id="statIntensity">Low</span>
+                    </div>
+                    <div class="stat-pill">
+                        <span class="stat-label">Confidence Score</span>
+                        <span class="stat-value" id="statConfidence">0%</span>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button type="button" onclick="resetForm()" class="secondary-btn">New Forecast</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
